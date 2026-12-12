@@ -73,6 +73,9 @@ bun run assets            # regenerate the logo, favicon, app icons and share im
 | `VITE_REPO_URL` | Optional. Public source repository. Shown in the footer and security notes only when set. |
 | `VITE_X_HANDLE` | Optional. Your X handle (for example `keepit_app`), shown in the footer only when set. |
 | `VITE_CONTACT_URL` | Optional. A `mailto:` or profile link for reporting issues. Shown only when set. |
+| `VITE_AOMI_BASE_URL` | Optional. Aomi API origin for the Ask Aomi panel. Empty uses public guest chat at `https://aomi.chat`. |
+| `VITE_AOMI_AGENT` | Optional. Agent id as `publisher/name`. Empty uses `aomi/main`. |
+| `VITE_AOMI_API_KEY` | Optional. Agent key for a private agent. Leave empty for public guest mode. Never commit a real key. |
 
 Restart the dev server after changing `.env`.
 
