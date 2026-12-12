@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { Logo } from '@/brand/Logo'
+import { AskAomiButton } from '@/app/AskAomiButton'
 import { AppLink } from '@/components/AppLink'
 import { useTheme } from '@/hooks/useTheme'
 
@@ -50,6 +51,7 @@ export function Nav({ onLaunch, onHome }: { onLaunch: () => void; onHome?: () =>
           <button className="btn btn-icon" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          <AskAomiButton compact />
           <AppLink href="?app=keeps&demo=1" onGo={onLaunch} className="btn btn-ember btn-sm !hidden sm:!inline-flex">
             Open the app
           </AppLink>
@@ -74,6 +76,9 @@ export function Nav({ onLaunch, onHome }: { onLaunch: () => void; onHome?: () =>
                   {label}
                 </a>
               ))}
+              <div onClick={() => setOpen(false)}>
+                <AskAomiButton className="mt-2 w-full" />
+              </div>
               <AppLink href="?app=keeps&demo=1" onGo={onLaunch} className="btn btn-ember btn-lg mt-2 w-full">Open the app</AppLink>
             </div>
           </motion.nav>

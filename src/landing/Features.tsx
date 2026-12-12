@@ -15,7 +15,8 @@ function Icon({ children, bg }: { children: React.ReactNode; bg: string }) {
 const linkCls = 'inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper-2 px-3 py-2 text-sm font-bold hover:bg-card'
 
 export function Features({ onDocs }: { onDocs: () => void }) {
-  const contract = `${KEEPIT_ADDRESS.slice(0, 8)}...${KEEPIT_ADDRESS.slice(-6)}`
+  const address = KEEPIT_ADDRESS || ''
+  const contract = address ? `${address.slice(0, 8)}...${address.slice(-6)}` : null
   return (
     <section className="mx-auto max-w-[1360px] px-4 pb-20 sm:px-8 sm:pb-28">
       <SectionHead eyebrow="What you get" title={<>Built so friends do <span className="hl">the nagging</span>.</>} />
@@ -40,7 +41,7 @@ export function Features({ onDocs }: { onDocs: () => void }) {
             <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl">A contract you can read</h3>
             <p className="pretty mt-2 text-muted">Stakes sit in a public smart contract with no admin key and no pause button, and every deposit, check-in and payout is an event on the explorer. It has been through automated analysis and two review passes. It has not had an independent audit yet.</p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <a href={buildAddressExplorerUrl(CHAIN_ID, KEEPIT_ADDRESS)} target="_blank" rel="noreferrer" className={`mono ${linkCls}`}>{contract} <ExternalLink size={13} /></a>
+              {contract && <a href={buildAddressExplorerUrl(CHAIN_ID, address)} target="_blank" rel="noreferrer" className={`mono ${linkCls}`}>{contract} <ExternalLink size={13} /></a>}
               {REPO_URL && <a href={REPO_URL} target="_blank" rel="noreferrer" className={linkCls}>Source code <ExternalLink size={13} /></a>}
               <button className={linkCls} onClick={onDocs}>Security and risks</button>
             </div>

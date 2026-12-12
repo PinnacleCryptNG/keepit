@@ -495,3 +495,14 @@ html[data-theme='dark'] .hl {
     animation: none;
   }
 }
+
+/* Aomi's compiled frame sits in our drawer. Drop its own card chrome and the generic suggestions. */
+.keepit-aomi {
+  max-width: 100%;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.keepit-aomi .aui-thread-welcome-suggestions {
+  display: none;
+}

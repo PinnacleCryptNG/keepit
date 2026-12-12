@@ -4,6 +4,7 @@ import type { KeepApi, Mode } from '@/lib/types'
 import { STATUS_LINE } from '@/lib/brand'
 import type { Tab } from '@/hooks/useRoute'
 import { AccountMenu } from './AccountMenu'
+import { AskAomiButton } from './AskAomiButton'
 import { Rail } from './Rail'
 
 const NAV = [
@@ -50,7 +51,8 @@ export function AppShell({ api, mode, tab, badge, onTab, onMode, onHome, onOpen,
             ))}
           </nav>
 
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            <AskAomiButton />
             <AccountMenu api={api} mode={mode} onMode={onMode} onHome={onHome} />
           </div>
         </div>

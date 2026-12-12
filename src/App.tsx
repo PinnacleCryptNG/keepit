@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { AppShell } from '@/app/AppShell'
 import { CreateKeep } from '@/app/CreateKeep'
@@ -11,9 +11,22 @@ import { useDemoEngine } from '@/hooks/useDemoEngine'
 import { useLiveEngine } from '@/hooks/useLiveEngine'
 import { useMode } from '@/hooks/useMode'
 import { useRoute, type Tab } from '@/hooks/useRoute'
+import { useAomiPanel } from '@/lib/aomiPanel'
 import { Docs } from '@/landing/Docs'
 import { Landing } from '@/landing/Landing'
 import { analyze } from '@/lib/types'
+
+const AskAomiDrawer = lazy(() => import('@/app/AskAomi').then((module) => ({ default: module.AskAomiDrawer })))
+
+function AomiHost() {
+  const { mounted } = useAomiPanel()
+  if (!mounted) return null
+  return (
+    <Suspense fallback={null}>
+      <AskAomiDrawer />
+    </Suspense>
+  )
+}
 
 function readJoinId(): bigint | null {
   const p = new URLSearchParams(window.location.search).get('join')
@@ -50,18 +63,26 @@ export default function App() {
   }, [])
 
   if (route.view === 'docs') {
-    return <Docs onHome={() => go({ view: 'landing' })} onApp={() => toApp('demo')} onDocs={() => go({ view: 'docs' })} />
+    return (
+      <>
+        <Docs onHome={() => go({ view: 'landing' })} onApp={() => toApp('demo')} onDocs={() => go({ view: 'docs' })} />
+        <AomiHost />
+      </>
+    )
   }
 
   if (route.view === 'landing') {
     return (
-      <Landing
-        demo={demo}
-        onDemo={() => toApp('demo')}
-        onStart={() => toApp('live', 'start')}
-        onWall={() => toApp('demo', 'wall')}
-        onDocs={() => go({ view: 'docs' })}
-      />
+      <>
+        <Landing
+          demo={demo}
+          onDemo={() => toApp('demo')}
+          onStart={() => toApp('live', 'start')}
+          onWall={() => toApp('demo', 'wall')}
+          onDocs={() => go({ view: 'docs' })}
+        />
+        <AomiHost />
+      </>
     )
   }
 
@@ -74,6 +95,7 @@ export default function App() {
 
   return (
     <>
+      <AomiHost />
       <AppShell
         api={api}
         mode={mode}
